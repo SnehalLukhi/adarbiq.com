@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowRight, ChevronDown, Mail, Menu, X } from 'lucide-react'
-import logo from '../assets/logo.svg'
+import Logo from '../components/Logo'
 import { CONTACT, NAV, SERVICES } from '../data/siteContent'
 import { HexTile } from '../components/Decor'
 
@@ -90,7 +90,7 @@ const Header = () => {
       <nav aria-label="Main" className={`border-b bg-white transition-shadow duration-300 ${scrolled ? 'border-edge shadow-card' : 'border-edge'}`}>
         <div className="container-x relative flex h-[4.25rem] items-center justify-between gap-6">
           <Link to="/" aria-label="Adarbiq home" className="flex shrink-0 items-center">
-            <img src={logo} alt="Adarbiq" className="h-9 w-auto" width="150" height="40" />
+            <Logo onWhite className="h-8 sm:h-9" />
           </Link>
 
           <div className="hidden items-center gap-7 lg:flex">
@@ -194,7 +194,7 @@ const Header = () => {
         className={`fixed inset-y-0 right-0 z-[70] flex w-[min(88vw,22rem)] flex-col border-l-4 border-cyan bg-white shadow-lift transition duration-300 ease-out lg:hidden ${menuOpen ? 'visible translate-x-0 opacity-100' : 'invisible translate-x-8 opacity-0'}`}
       >
         <div className="flex items-center justify-between border-b border-edge bg-mist px-5 py-3.5">
-          <img src={logo} alt="" className="h-8 w-auto" width="150" height="40" />
+          <Logo onWhite className="h-8" />
           <button type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-royal/40 text-royal hover:bg-white">
             <X className="h-5 w-5" />
           </button>

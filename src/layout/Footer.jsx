@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUp, Check, Clock, Heart, Mail, MapPin } from 'lucide-react'
-import logo from '../assets/logo-on-dark.svg'
+import Logo from '../components/Logo'
 import { CONTACT, FOOTER_LINKS, FOOTER_SERVICES } from '../data/siteContent'
 import { SpreadLines } from '../components/Decor'
 import { track } from '../utils/tracking'
@@ -64,7 +64,7 @@ const Footer = () => {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           <div>
             <Link to="/" aria-label="Adarbiq home" className="inline-block">
-              <img src={logo} alt="Adarbiq" className="h-9 w-auto" width="150" height="40" />
+              <Logo className="h-9 sm:h-10" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-royal-200">
               Digital marketing and monetisation studio helping brands acquire customers, increase conversions, and grow revenue with data-driven campaigns.
