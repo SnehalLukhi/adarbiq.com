@@ -1,4 +1,4 @@
-import { Clock, ExternalLink, Mail, MapPin } from 'lucide-react'
+import { Clock, ExternalLink, Mail } from 'lucide-react'
 import AnimatedSection from '../components/AnimatedSection'
 import { HexTile } from '../components/Decor'
 import DemoForm from '../components/DemoForm'
@@ -30,7 +30,6 @@ const FAQ = [
 
 const INFO = [
   { icon: Mail, title: 'Email', description: 'Send us an email anytime' },
-  { icon: MapPin, title: 'Address', description: 'Visit our office' },
   { icon: Clock, title: 'Business Hours', description: "We're here to help" },
 ]
 
@@ -65,7 +64,6 @@ export default function Contact() {
                     <div className="min-w-0">
                       <div className="num text-[11px] uppercase tracking-wider text-ink-600">{title}</div>
                       {title === 'Email' && <a href={`mailto:${CONTACT.email}`} className="mt-1 block break-words font-semibold text-ink hover:text-royal">{CONTACT.email}</a>}
-                      {title === 'Address' && <address className="mt-1 not-italic leading-relaxed">{CONTACT.addressLines.map((l) => <span key={l} className="block">{l}</span>)}</address>}
                       {title === 'Business Hours' && <span className="mt-1 block leading-relaxed">{CONTACT.hours.map((h) => <span key={h} className="block">{h}</span>)}</span>}
                       <div className="mt-1 text-xs text-ink-600">{description}</div>
                     </div>
