@@ -1,0 +1,315 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Adarbiq identity: white, Royal Blue #2446d8, Cyan #16b9d4,
+   mist #eef3ff, ink #17213a. Built around the "spread": converging
+   lines, diagonal bands, blueprint paper.
+------------------------------------------------------------------- */
+:root {
+  --royal: #2446d8;
+  --cyan: #16b9d4;
+  --mist: #eef3ff;
+  --edge: #d6e0fa;
+  --ink: #17213a;
+  --sl: clamp(1.25rem, 3.6vw, 3.25rem);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: #17213a;
+  font-family: 'Figtree', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  color: #17213a;
+}
+
+.num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgb(22 185 212 / 0.3);
+}
+
+:focus-visible {
+  outline: 2px solid #2446d8;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #eef3ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #93a8f0;
+  border-radius: 6px;
+  border: 2px solid #eef3ff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2446d8;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  /* Eyebrow with a cyan diamond marker */
+  .eyebrow {
+    @apply num inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-royal;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-[7px] w-[7px] shrink-0 rotate-45 bg-cyan;
+  }
+
+  /* Buttons: squared, arrow slide, cyan underline sweep */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-md px-5 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-offset-4;
+  }
+  .btn::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-[3px] w-0 bg-cyan transition-all duration-300 ease-out;
+  }
+  .btn:hover::after {
+    @apply w-full;
+  }
+  .btn > svg:last-child {
+    @apply shrink-0 transition-transform duration-200;
+  }
+  .btn:hover > svg:last-child {
+    transform: translateX(3px);
+  }
+  .btn-primary {
+    @apply bg-royal text-white shadow-[0_10px_22px_-12px_rgba(36,70,216,0.8)] hover:bg-royal-600;
+  }
+  .btn-ghost {
+    @apply border border-royal/40 bg-white text-royal hover:border-royal hover:bg-royal-50;
+  }
+  .btn-light {
+    @apply bg-white text-royal hover:bg-royal-50;
+  }
+  .btn-outline-light {
+    @apply border border-white/50 text-white hover:border-white hover:bg-white/10;
+  }
+
+  /* Cards: 6px corners, 1px edge, cyan corner notch */
+  .card {
+    @apply relative rounded-md border border-edge bg-white shadow-card;
+  }
+  .card::after {
+    content: '';
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    @apply pointer-events-none absolute right-0 top-0 h-3.5 w-3.5 bg-cyan transition-all duration-200;
+  }
+  .card-hover {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:border-royal-300 hover:shadow-lift;
+  }
+  .card-hover:hover::after {
+    @apply h-5 w-5;
+  }
+  .card-flat::after {
+    display: none;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-edge bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-400 transition focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/25;
+  }
+  .field-error {
+    @apply border-2 border-royal-800 bg-royal-50 focus:border-royal-800 focus:ring-royal-800/25;
+  }
+  .label {
+    @apply num mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-ink-600;
+  }
+
+  /* Blueprint / graph-paper pattern in very light blue */
+  .blueprint {
+    background-image:
+      linear-gradient(#e2eafc 1px, transparent 1px),
+      linear-gradient(90deg, #e2eafc 1px, transparent 1px),
+      linear-gradient(#eef3ff 1px, transparent 1px),
+      linear-gradient(90deg, #eef3ff 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+  .blueprint-fade {
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
+
+  /* Diagonal section system (clip-path slants) */
+  .band,
+  .band-rev {
+    background: #eef3ff;
+    padding-top: calc(var(--sl) + 3.5rem);
+    padding-bottom: calc(var(--sl) + 3.5rem);
+  }
+  @media (min-width: 640px) {
+    .band,
+    .band-rev {
+      padding-top: calc(var(--sl) + 4.5rem);
+      padding-bottom: calc(var(--sl) + 4.5rem);
+    }
+  }
+  .band {
+    clip-path: polygon(0 var(--sl), 100% 0, 100% calc(100% - var(--sl)), 0 100%);
+  }
+  .band-rev {
+    clip-path: polygon(0 0, 100% var(--sl), 100% 100%, 0 calc(100% - var(--sl)));
+  }
+  .slant-top {
+    clip-path: polygon(0 var(--sl), 100% 0, 100% 100%, 0 100%);
+    padding-top: calc(var(--sl) + 3.5rem);
+  }
+  .band-cta {
+    background: #2446d8;
+    clip-path: polygon(0 var(--sl), 100% 0, 100% calc(100% - var(--sl)), 0 100%);
+    padding-top: calc(var(--sl) + 3rem);
+    padding-bottom: calc(var(--sl) + 3rem);
+  }
+  .wedge {
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  /* Headline highlight: cyan stroke + royal underline */
+  .hl {
+    color: #2446d8;
+    background-image:
+      linear-gradient(rgb(22 185 212 / 0.3), rgb(22 185 212 / 0.3)),
+      linear-gradient(#2446d8, #2446d8);
+    background-repeat: no-repeat;
+    background-size: 100% 36%, 100% 4px;
+    background-position: 0 86%, 0 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-bottom: 0.04em;
+  }
+  .hl-sm {
+    background-image: linear-gradient(rgb(22 185 212 / 0.32), rgb(22 185 212 / 0.32));
+    background-repeat: no-repeat;
+    background-size: 100% 34%;
+    background-position: 0 88%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .rule-spread {
+    height: 4px;
+    width: 4.5rem;
+    background: linear-gradient(90deg, #2446d8 0 70%, #16b9d4 70% 100%);
+  }
+}
+
+/* Range slider (channel explorer) */
+input[type='range'].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2446d8 var(--pct, 50%), #d6e0fa var(--pct, 50%));
+  outline-offset: 6px;
+}
+input[type='range'].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 3px solid #2446d8;
+  box-shadow: 3px 3px 0 #16b9d4;
+  cursor: pointer;
+}
+input[type='range'].slider::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 3px solid #2446d8;
+  box-shadow: 3px 3px 0 #16b9d4;
+  cursor: pointer;
+}
+
+.live-dot {
+  @apply inline-block h-2 w-2 rotate-45 bg-cyan animate-pulse-dot;
+}
+
+/* Accordion height animation without JS measurement */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+.acc-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+.acc-panel > div {
+  overflow: hidden;
+}
+
+/* Dashboard window: layout reacts to its own width (container queries) */
+.dash {
+  container-type: inline-size;
+}
+.dash-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.dash-duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.dash-side {
+  display: none;
+}
+@container (min-width: 580px) {
+  .dash-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dash-duo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@container (min-width: 820px) {
+  .dash-side {
+    display: flex;
+  }
+  .dash-duo-wide {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
