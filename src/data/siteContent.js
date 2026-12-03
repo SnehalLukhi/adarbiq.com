@@ -31,10 +31,9 @@ export const CONTACT = {
   addressOneLine: '531A Upper Cross Street, #04-95 Hong Lim Complex, Singapore-051531',
   hours: ['Monday - Friday: 9:00 AM - 6:00 PM', 'Saturday: 10:00 AM - 4:00 PM', 'Sunday: Closed'],
   hoursShort: ['Mon-Fri: 9:00 AM - 6:00 PM', 'Sat: 10:00 AM - 4:00 PM'],
-  mapEmbed:
-    'https://www.google.com/maps?q=531A%20Upper%20Cross%20Street%20%2304-95%20Hong%20Lim%20Complex%2C%20Singapore%20051531&output=embed',
-  mapLink:
-    'https://www.google.com/maps/search/?api=1&query=531A+Upper+Cross+Street+%2304-95+Hong+Lim+Complex+Singapore+051531',
+  // General map view only - deliberately not centered on (or marking) our business address.
+  mapEmbed: 'https://www.google.com/maps?ll=51.5074,-0.1278&z=15&output=embed',
+  mapLink: 'https://www.google.com/maps',
 }
 
 // Icon lookup for card icons referenced by name in the service data below.
@@ -402,12 +401,12 @@ export const SERVICES = [
 
 // Home page service cards, exactly as the original Home lists them (six cards).
 export const HOME_SERVICES = [
-  { title: 'Search Arbitrage', icon: Search, description: 'Acquire undervalued clicks and route them to high-RPM demand for profit.', features: ['High-intent click acquisition', 'Premium demand partners', 'Compliance & scrub protection', 'Price-map routing'], link: '/service/search-arbitrage' },
-  { title: 'Social Media Marketing', icon: Share2, description: 'Platform-native ads and content that entertain, educate and convert.', features: ['Facebook/Instagram ads', 'TikTok & Snapchat creatives', 'LinkedIn B2B lead gen', 'Influencer & UGC'], link: '/service/social-media-marketing' },
-  { title: 'Conversion Optimization', icon: Target, description: 'Data-driven CRO strategies that maximize your conversion rates', features: ['A/B Testing', 'UX Analysis', 'Funnel Optimization', 'Landing Pages'], link: '/service' },
-  { title: 'Monetisation Solutions', icon: DollarSign, description: 'Grow ARPU with ads, affiliates and subscriptions — without hurting UX.', features: ['Ad stack & mediation', 'Affiliate programs', 'Subscriptions & paywalls', 'Yield analytics'], link: '/service/monetisation' },
-  { title: 'Digital Marketing', icon: BarChart3, description: 'Full-funnel growth: Google Ads, App Installs, Lead Gen, Affiliate, E-commerce.', features: ['Google Ads/PMax', 'App Install campaigns', 'Lead gen funnels', 'Affiliate & E-com growth'], link: '/service/digitalmarketing' },
-  { title: 'Growth Marketing', icon: Rocket, description: 'End-to-end growth strategies that scale your business sustainably', features: ['Growth Hacking', 'Retention Strategies', 'Viral Marketing', 'Scaling Systems'], link: '/service' },
+  { title: 'Search Arbitrage', icon: Search, description: 'Acquire undervalued clicks and route them to high-RPM demand for profit.', features: ['High-intent click acquisition', 'Premium demand partners', 'Compliance & scrub protection', 'Price-map routing'], link: '/service/search-arbitrage', image: 'https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=640&h=400&fit=crop' },
+  { title: 'Social Media Marketing', icon: Share2, description: 'Platform-native ads and content that entertain, educate and convert.', features: ['Facebook/Instagram ads', 'TikTok & Snapchat creatives', 'LinkedIn B2B lead gen', 'Influencer & UGC'], link: '/service/social-media-marketing', image: 'https://images.unsplash.com/photo-1562577309-4932fdd64cd1?w=640&h=400&fit=crop' },
+  { title: 'Conversion Optimization', icon: Target, description: 'Data-driven CRO strategies that maximize your conversion rates', features: ['A/B Testing', 'UX Analysis', 'Funnel Optimization', 'Landing Pages'], link: '/service', image: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?w=640&h=400&fit=crop' },
+  { title: 'Monetisation Solutions', icon: DollarSign, description: 'Grow ARPU with ads, affiliates and subscriptions — without hurting UX.', features: ['Ad stack & mediation', 'Affiliate programs', 'Subscriptions & paywalls', 'Yield analytics'], link: '/service/monetisation', image: 'https://images.unsplash.com/photo-1556745757-8d76bdb6984b?w=640&h=400&fit=crop' },
+  { title: 'Digital Marketing', icon: BarChart3, description: 'Full-funnel growth: Google Ads, App Installs, Lead Gen, Affiliate, E-commerce.', features: ['Google Ads/PMax', 'App Install campaigns', 'Lead gen funnels', 'Affiliate & E-com growth'], link: '/service/digitalmarketing', image: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=640&h=400&fit=crop' },
+  { title: 'Growth Marketing', icon: Rocket, description: 'End-to-end growth strategies that scale your business sustainably', features: ['Growth Hacking', 'Retention Strategies', 'Viral Marketing', 'Scaling Systems'], link: '/service', image: 'https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=640&h=400&fit=crop' },
 ]
 
 // Services page cards (the original Services page lists its own descriptions, features and pricing text).
@@ -498,10 +497,10 @@ export const PROCESS_SERVICES = [
 ]
 
 export const REVENUE_ENGINE = [
-  { icon: Target, title: 'Paid Media', desc: 'ROAS-driven campaigns on Google, Meta and LinkedIn with continuous creative testing.' },
-  { icon: Search, title: 'SEO Growth', desc: 'Technical fixes, topical maps and content velocity to capture high-intent demand.' },
-  { icon: FlaskConical, title: 'CRO & Experimentation', desc: 'A/B tests, funnel analysis and UX improvements for higher conversion rates.' },
-  { icon: DollarSign, title: 'Affiliate Monetisation', desc: 'Partner sourcing, payout optimization and tracking to add incremental revenue.' },
+  { icon: Target, title: 'Paid Media', desc: 'ROAS-driven campaigns on Google, Meta and LinkedIn with continuous creative testing.', image: 'https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=320&h=200&fit=crop' },
+  { icon: Search, title: 'SEO Growth', desc: 'Technical fixes, topical maps and content velocity to capture high-intent demand.', image: 'https://images.unsplash.com/photo-1543286386-2e659306cd6c?w=320&h=200&fit=crop' },
+  { icon: FlaskConical, title: 'CRO & Experimentation', desc: 'A/B tests, funnel analysis and UX improvements for higher conversion rates.', image: 'https://images.unsplash.com/photo-1556155092-490a1ba16284?w=320&h=200&fit=crop' },
+  { icon: DollarSign, title: 'Affiliate Monetisation', desc: 'Partner sourcing, payout optimization and tracking to add incremental revenue.', image: 'https://images.unsplash.com/photo-1521791055366-0d553872125f?w=320&h=200&fit=crop' },
 ]
 
 export const HOME_TESTIMONIALS = [

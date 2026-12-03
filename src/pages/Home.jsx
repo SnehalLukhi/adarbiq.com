@@ -91,7 +91,12 @@ export default function Home() {
             <SectionHead eyebrow="What We Do" title="Complete Growth Engine" intro="From traffic acquisition to revenue optimization — we build the complete digital marketing and monetization system that scales your business." />
           </AnimatedSection>
           <AnimatedSection delay={0.1} className="mt-8">
-            <AdBanner title="Sponsored" to="/offer" onClick={() => track('ad_click', { location: 'home_top_ad' })} />
+            <AdBanner
+              title="Sponsored"
+              to="/offer"
+              image="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=200&h=150&fit=crop"
+              onClick={() => track('ad_click', { location: 'home_top_ad' })}
+            />
           </AnimatedSection>
           <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]">
             <div role="tablist" aria-label="Services" aria-orientation="vertical" className="flex flex-col gap-2">
@@ -131,6 +136,9 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              {active.image && (
+                <img src={active.image} alt={active.title} loading="lazy" className="mt-6 h-40 w-full rounded-md border border-edge object-cover sm:h-48" />
+              )}
               <Link to={active.link || '/service'} className="btn btn-primary mt-8">
                 Learn More <ArrowRight className="h-4 w-4" />
               </Link>
@@ -180,10 +188,13 @@ export default function Home() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {REVENUE_ENGINE.map((item, i) => (
               <AnimatedSection key={item.title} delay={i * 0.07}>
-                <div className="card card-hover group h-full p-6">
+                <div className="card card-hover group flex h-full flex-col p-6">
                   <HexTile icon={item.icon} size={52} />
                   <h3 className="mt-5 text-lg font-bold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-600">{item.desc}</p>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">{item.desc}</p>
+                  {item.image && (
+                    <img src={item.image} alt={item.title} loading="lazy" className="mt-5 h-28 w-full rounded-md border border-edge object-cover" />
+                  )}
                 </div>
               </AnimatedSection>
             ))}
